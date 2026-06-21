@@ -1,0 +1,6 @@
+{
+  "name": "WiFi Survey",
+  "description": "A production-grade Android WiFi survey tool that scans real nearby access points and tracks GPS-tagged wifi signal maps in a persistent Room database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
