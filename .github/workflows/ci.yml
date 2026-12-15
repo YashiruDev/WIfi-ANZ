@@ -18,5 +18,10 @@ jobs:
         with:
           gradle-version: "9.3.1"
       - name: Create a throwaway debug keystore
-        run: keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 1 -dname "CN=CI"
+        run: keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname "CN=CI"
       - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WiFi-ANZ-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
