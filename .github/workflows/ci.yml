@@ -20,7 +20,7 @@ jobs:
       - name: Create a throwaway debug keystore
         run: keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname "CN=CI"
       - run: gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: WiFi-ANZ-debug-apk
           path: app/build/outputs/apk/debug/*.apk
